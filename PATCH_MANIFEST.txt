@@ -1,0 +1,21 @@
+Patch: duplicate jsonNum default argument compile fix
+
+Source build log showed:
+  error: default argument given for parameter 2 of 'String jsonNum(float, int)'
+
+Fixed by changing the function definition from:
+  String jsonNum(float v, int decimals = 2)
+
+to:
+  String jsonNum(float v, int decimals)
+
+The forward declaration still owns the default argument:
+  String jsonNum(float v, int decimals = 2);
+
+No display, network, watering, web-server, settings, or API behavior was changed.
+
+Clock display patch:
+- Physical RLCD clock now renders as 12-hour AM/PM instead of 24-hour time.
+- Added a once-per-minute display redraw so the clock is not static between weather fetches.
+- Sunrise/sunset helper now formats parsed times as 12-hour AM/PM.
+- Device-hosted web dashboard clock now uses 12-hour AM/PM formatting and updates every minute.
